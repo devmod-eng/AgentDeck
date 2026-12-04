@@ -64,15 +64,26 @@ enum HookInstaller {
         return isInstalled(in: settings)
     }
 
+    enum InstallError: LocalizedError {
+        case unreadableSettings(String)
+        var errorDescription: String? {
+            switch self {
+            case .unreadableSettings(let path):
+                "\(path) exists but isn't valid JSON, so AgentDeck left it untouched. Fix the file and try again."
+            }
+        }
+    }
+
     static func install() throws -> URL? {
-        let current = readSettings() ?? [:]
+        let current = try loadSettingsForWrite()
         let backup = try backupSettings()
         try writeSettings(merged(current, command: command))
         return backup
     }
 
     static func uninstall() throws -> URL? {
-        guard let current = readSettings() else { return nil }
+        guard FileManager.default.fileExists(atPath: settingsFile.path) else { return nil }
+        let current = try loadSettingsForWrite()
         let backup = try backupSettings()
         try writeSettings(removed(current))
         return backup
@@ -117,6 +128,20 @@ enum HookInstaller {
         (group["hooks"] as? [[String: Any]] ?? []).contains {
             ($0["command"] as? String)?.contains(marker) == true
         }
+    }
+
+    /// Missing file → empty settings. Present but unparseable → throw (never overwrite it).
+    private static func loadSettingsForWrite() throws -> [String: Any] {
+        guard let data = try? Data(contentsOf: settingsFile) else { return [:] }
+        return try parseSettings(data, path: settingsFile.path)
+    }
+
+    static func parseSettings(_ data: Data, path: String) throws -> [String: Any] {
+        if data.allSatisfy({ $0 == 0x20 || $0 == 0x0A || $0 == 0x0D || $0 == 0x09 }) { return [:] }
+        guard let obj = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] else {
+            throw InstallError.unreadableSettings(path)
+        }
+        return obj
     }
 
     private static func readSettings() -> [String: Any]? {

@@ -37,7 +37,10 @@ Claude Code's documented decision JSON.
 ## Limits
 
 - Jumping to VS Code focuses the window for the session's folder, not a specific integrated-terminal tab.
+- Answering Claude's questions from the widget follows Claude Code's documented hook format, and Allow/Deny was verified against a real session. The question path has not yet been confirmed in a live interactive session, because headless mode doesn't offer that tool. If it misbehaves, use "Answer in terminal".
 - Multi-select question answers are sent as comma-separated labels. This format is undocumented.
+- One prompt per session at a time. If a session raises a second permission request while one is open (parallel tool calls or subagents), the first is handed back to the terminal.
+- Install refuses to touch a `settings.json` that isn't valid JSON.
 - Task progress comes from Claude Code's task tools (`TaskCreate`/`TaskUpdate`, or `TodoWrite`). Sessions that don't make tasks show their status instead.
 
 ## Development

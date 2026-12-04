@@ -118,6 +118,22 @@ private func newSession() -> Session {
     }
 }
 
+@Suite struct SettingsParseTests {
+    @Test func refusesInvalidJSON() {
+        #expect(throws: HookInstaller.InstallError.self) {
+            try HookInstaller.parseSettings(Data(#"{"model": opus"#.utf8), path: "x")
+        }
+        #expect(throws: HookInstaller.InstallError.self) {
+            try HookInstaller.parseSettings(Data("// comment\n{}".utf8), path: "x")
+        }
+    }
+
+    @Test func emptyFileIsEmptySettings() throws {
+        #expect(try HookInstaller.parseSettings(Data("  \n".utf8), path: "x").isEmpty)
+        #expect(try HookInstaller.parseSettings(Data(#"{"a":1}"#.utf8), path: "x")["a"] as? Int == 1)
+    }
+}
+
 @Suite struct HTTPParseTests {
     @Test func waitsForFullBody() {
         let body = #"{"a":1}"#

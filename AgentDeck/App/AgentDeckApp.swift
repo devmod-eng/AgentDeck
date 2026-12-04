@@ -123,7 +123,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         // Top-right corner, below the menu bar.
         if let screen = NSScreen.main?.visibleFrame {
-            let size = panel.frame.size
+            // Size to the SwiftUI content first; the panel is 0×0 until its first layout.
+            let fitting = host.view.fittingSize
+            let size = NSSize(width: max(fitting.width, 340), height: max(fitting.height, 40))
+            panel.setContentSize(size)
             panel.setFrameOrigin(NSPoint(x: screen.maxX - size.width - 16, y: screen.maxY - size.height - 12))
         }
         anchorTop = panel.frame.maxY

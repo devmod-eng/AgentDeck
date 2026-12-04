@@ -32,6 +32,7 @@ targets:
         ENABLE_HARDENED_RUNTIME: YES
         ENABLE_APP_SANDBOX: NO
         GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_ENTITLEMENTS: AgentDeck/AgentDeck.entitlements
   AgentDeckTests:
     type: bundle.unit-test
     platform: macOS

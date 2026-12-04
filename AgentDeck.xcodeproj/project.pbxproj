@@ -19,6 +19,7 @@
 		C39D06964A18AF9CA23AB0EA /* HookServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88DB4E0643779B9599D858CE /* HookServer.swift */; };
 		CB637B27F51C56DA15376C1A /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95BD70786F6D83F79975FB8B /* Models.swift */; };
 		CDC5CF00F273D01A93A41ED1 /* AgentDeckApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D587189DB0E504028BE4BEF /* AgentDeckApp.swift */; };
+		D948CCA9BDDA2A13B7FFD9B8 /* IntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8DBFB8BACE7ABDD50588FB9 /* IntegrationTests.swift */; };
 		E5868CA477E3C9D04522DCDF /* SessionDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14EEA3A47AC4CD944F3BB026 /* SessionDetailView.swift */; };
 		F1CF8353D89B53F38EAE1AF9 /* SessionReducer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 233D0FE97D1A67B68BBC4B75 /* SessionReducer.swift */; };
 		F4078D272BC89D502450D619 /* PromptCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6E98D191488C3D249CE9BC1 /* PromptCard.swift */; };
@@ -53,7 +54,9 @@
 		9D3271BDDA9C8D7E3B9A8C8E /* HookInstaller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HookInstaller.swift; sourceTree = "<group>"; };
 		A0402B3C0A5CBB85DD3A23EB /* PixelBot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PixelBot.swift; sourceTree = "<group>"; };
 		A6E98D191488C3D249CE9BC1 /* PromptCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromptCard.swift; sourceTree = "<group>"; };
+		AB655D5366478DBE182CC74D /* AgentDeck.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AgentDeck.entitlements; sourceTree = "<group>"; };
 		AE5FB5D7E693DFAC97CA66B4 /* AgentDeckTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AgentDeckTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B8DBFB8BACE7ABDD50588FB9 /* IntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntegrationTests.swift; sourceTree = "<group>"; };
 		DE4D50D30276CEAB45E6A4C2 /* AgentDeck.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AgentDeck.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		E50E936B46C253800C065FE2 /* JSONValue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONValue.swift; sourceTree = "<group>"; };
 		E9D1BECAFD07FAE81317B3E4 /* agentdeck-hook.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = "agentdeck-hook.sh"; sourceTree = "<group>"; };
@@ -91,6 +94,7 @@
 			isa = PBXGroup;
 			children = (
 				97EBDE3924BEC70C3FB60A2C /* CoreTests.swift */,
+				B8DBFB8BACE7ABDD50588FB9 /* IntegrationTests.swift */,
 				4A5012EBE5B259C42FA54A2C /* StoreTests.swift */,
 			);
 			path = AgentDeckTests;
@@ -125,6 +129,7 @@
 		AC651FF2220A85AE38F26FE6 /* AgentDeck */ = {
 			isa = PBXGroup;
 			children = (
+				AB655D5366478DBE182CC74D /* AgentDeck.entitlements */,
 				2C599133FFA2C6BFE3C73485 /* Info.plist */,
 				A13E3E2DF830ADAA1EFA3D25 /* App */,
 				146C835D6478BDA53A2035FC /* Core */,
@@ -258,6 +263,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				76E8BFF74399A58DBBC6DD67 /* CoreTests.swift in Sources */,
+				D948CCA9BDDA2A13B7FFD9B8 /* IntegrationTests.swift in Sources */,
 				746D30107114FDDBF777F4E7 /* StoreTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -379,6 +385,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = AgentDeck/AgentDeck.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -458,6 +465,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = AgentDeck/AgentDeck.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
