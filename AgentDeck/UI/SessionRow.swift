@@ -5,7 +5,7 @@ struct ProgressBar: View {
     var body: some View {
         GeometryReader { geo in
             ZStack(alignment: .leading) {
-                Capsule().fill(Color.white.opacity(0.08))
+                Capsule().fill(Theme.subtleFill)
                 Capsule().fill(Theme.accent).frame(width: max(0, geo.size.width * value))
             }
         }
@@ -27,7 +27,7 @@ struct IconButton: View {
                 .font(.system(size: 11, weight: .semibold))
                 .foregroundStyle(hover ? Theme.textPrimary : tint)
                 .frame(width: 22, height: 22)
-                .background(RoundedRectangle(cornerRadius: 6).fill(hover ? Color.white.opacity(0.08) : .clear))
+                .background(RoundedRectangle(cornerRadius: 6).fill(hover ? Theme.subtleFill : .clear))
         }
         .buttonStyle(.plain)
         .onHover { hover = $0 }
@@ -43,8 +43,10 @@ struct SessionSummary: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: 10) {
-            PixelBot(color: Theme.avatarColor(session.colorIndex), phase: session.phase, size: avatarSize)
-                .padding(.top, 2)
+            if Preferences.shared.showAvatars {
+                PixelBot(color: Theme.avatarColor(session.colorIndex), phase: session.phase, size: avatarSize)
+                    .padding(.top, 2)
+            }
             VStack(alignment: .leading, spacing: 2) {
                 Text(session.displayTitle)
                     .font(.system(size: 12.5, weight: .semibold))

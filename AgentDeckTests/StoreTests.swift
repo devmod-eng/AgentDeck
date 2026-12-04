@@ -111,9 +111,36 @@ func send(_ store: SessionStore, _ json: String, pid: String = "") -> FakeRespon
         try render(DeckView().environment(store).environment(appState), to: "\(dir)/panel-list.png")
         store.selectedSessionId = "a"
         try render(DeckView().environment(store).environment(appState), to: "\(dir)/panel-detail.png")
+        // Light theme + custom accent (restore the shared prefs afterwards).
+        let prefs = Preferences.shared
+        let (oldMode, oldAccent) = (prefs.themeMode, prefs.accentHex)
+        prefs.themeMode = .light
+        prefs.accentHex = "#A78BFA"
+        store.selectedSessionId = nil
+        try render(DeckView().environment(store).environment(appState), to: "\(dir)/panel-light.png")
+        try renderInWindow(SettingsView().environment(store).environment(appState), to: "\(dir)/settings.png")
+        prefs.themeMode = oldMode
+        prefs.accentHex = oldAccent
+
         let empty = SessionStore()
         appState.hooksInstalled = false
         try render(DeckView().environment(empty).environment(appState), to: "\(dir)/panel-empty.png")
+    }
+
+    /// AppKit-backed controls (Form, Picker, Slider) need a real window to draw.
+    private func renderInWindow(_ view: some View, to path: String) throws {
+        let host = NSHostingView(rootView: view)
+        let size = host.fittingSize
+        let window = NSWindow(contentRect: NSRect(x: -5000, y: -5000, width: size.width, height: min(size.height, 1400)),
+                              styleMask: [.borderless], backing: .buffered, defer: false)
+        window.contentView = host
+        window.orderBack(nil)
+        host.layoutSubtreeIfNeeded()
+        RunLoop.main.run(until: Date().addingTimeInterval(0.6))
+        let rep = try #require(host.bitmapImageRepForCachingDisplay(in: host.bounds))
+        host.cacheDisplay(in: host.bounds, to: rep)
+        window.orderOut(nil)
+        try rep.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: path))
     }
 
     private func render(_ view: some View, to path: String) throws {

@@ -34,11 +34,11 @@ struct PillButton: View {
         .onHover { hover = $0 }
     }
 
-    private var foreground: Color { style == .primary ? .black : Theme.textPrimary }
+    private var foreground: Color { style == .primary ? Theme.onAccent : Theme.textPrimary }
     private var background: Color {
         switch style {
         case .primary: Theme.accent
-        case .secondary: Color.white.opacity(0.1)
+        case .secondary: Theme.subtleFill
         case .danger: Theme.danger.opacity(0.75)
         }
     }
@@ -64,7 +64,7 @@ struct PermissionCard: View {
                     .textSelection(.enabled)
                     .padding(6)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(RoundedRectangle(cornerRadius: 6).fill(Color.black.opacity(0.35)))
+                    .background(RoundedRectangle(cornerRadius: 6).fill(Theme.codeBackground))
             }
             HStack(spacing: 6) {
                 PillButton(title: "Allow", style: .primary) { store.allow(id) }
@@ -143,7 +143,7 @@ struct QuestionCard: View {
             }
             .padding(.horizontal, 7).padding(.vertical, 5)
             .background(RoundedRectangle(cornerRadius: 6)
-                .fill(selected ? Theme.accent.opacity(0.12) : Color.white.opacity(0.04)))
+                .fill(selected ? Theme.accent.opacity(0.12) : Theme.subtleFill.opacity(0.6)))
             .overlay(RoundedRectangle(cornerRadius: 6)
                 .strokeBorder(selected ? Theme.accent.opacity(0.7) : .clear))
             .contentShape(Rectangle())

@@ -20,10 +20,12 @@ struct PixelBot: View {
     ]
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1 / 20, paused: phase != .working && !needsYou)) { tl in
+        TimelineView(.animation(minimumInterval: 1 / 20, paused: !Preferences.shared.animateAvatars || (phase != .working && !needsYou))) { tl in
             let t = tl.date.timeIntervalSinceReferenceDate
-            let bob = phase == .working ? sin(t * 5) * size * 0.04 : 0
-            let blinkOn = needsYou ? (Int(t * 3) % 2 == 0) : true
+            let animate = Preferences.shared.animateAvatars
+            let bob = animate && phase == .working ? sin(t * 5) * size * 0.04 : 0
+            let blinkOn = needsYou && animate ? (Int(t * 3) % 2 == 0) : true
+            let warn = Theme.warn
             Canvas { ctx, sz in
                 let cell = sz.width / 9
                 for (y, row) in Self.grid.enumerated() {
@@ -32,7 +34,7 @@ struct PixelBot: View {
                         switch ch {
                         case "#": fill = color
                         case "o", "m": fill = Color.black.opacity(0.75)
-                        case "a": fill = needsYou ? (blinkOn ? Theme.warn : color.opacity(0.4)) : color
+                        case "a": fill = needsYou ? (blinkOn ? warn : color.opacity(0.4)) : color
                         default: fill = nil
                         }
                         guard let fill else { continue }

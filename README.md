@@ -21,6 +21,16 @@ the file is re-written with sorted keys. *Remove Claude Code hooks…* takes the
 
 Sessions started (or resumed) after installing show up automatically.
 
+## Settings
+
+Menu bar icon → **Settings…** (⌘,). Changes apply to the panel immediately.
+
+- **Appearance:** Dark / Light / Match system theme, accent color (presets or any custom color), panel opacity (with background blur), panel width, robot avatars on or off, robot animation, plus a live preview.
+- **Alerts:** sound on or off, which sound, and whether the panel comes forward when an agent needs you.
+- **Behavior:** hand-back timeout, show on all Spaces and full-screen apps, launch at login.
+- **Claude Code:** hook status, with Install / Remove.
+- **Reset to Defaults.**
+
 ## How it works
 
 Claude Code hooks run `~/.agentdeck/agentdeck-hook.sh`, which POSTs the event JSON to the app on

@@ -3,6 +3,7 @@ import SwiftUI
 struct DeckView: View {
     @Environment(SessionStore.self) private var store
     @Environment(AppState.self) private var app
+    private var prefs: Preferences { .shared }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -14,14 +15,16 @@ struct DeckView: View {
                     .transition(.opacity)
             }
         }
-        .frame(width: 340)
+        .frame(width: prefs.panelWidth)
         .background(
-            RoundedRectangle(cornerRadius: 14).fill(Theme.panel)
-                .shadow(color: .black.opacity(0.45), radius: 14, y: 6)
+            ZStack {
+                if prefs.panelOpacity < 1 { VisualEffectBackground(dark: prefs.isDark) }
+                Theme.panel.opacity(prefs.panelOpacity)
+            }
         )
-        .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Color.white.opacity(0.09)))
+        .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Theme.stroke))
         .clipShape(RoundedRectangle(cornerRadius: 14))
-        .environment(\.colorScheme, .dark)
+        .environment(\.colorScheme, Theme.colorScheme)
     }
 
     private var header: some View {
@@ -53,6 +56,7 @@ struct DeckView: View {
             IconButton(symbol: store.soundEnabled ? "speaker.wave.2" : "speaker.slash",
                        help: store.soundEnabled ? "Mute alerts" : "Unmute alerts") {
                 store.soundEnabled.toggle()
+                if store.soundEnabled { prefs.playAlert() }
             }
             IconButton(symbol: app.collapsed ? "chevron.down" : "chevron.up",
                        help: app.collapsed ? "Expand" : "Collapse") {
@@ -104,5 +108,20 @@ struct EmptyStateView: View {
         .padding(.vertical, 18)
         .padding(.horizontal, 14)
         .frame(maxWidth: .infinity)
+    }
+}
+
+/// Behind-window blur, so a semi-transparent panel stays readable.
+struct VisualEffectBackground: NSViewRepresentable {
+    let dark: Bool
+    func makeNSView(context: Context) -> NSVisualEffectView {
+        let v = NSVisualEffectView()
+        v.blendingMode = .behindWindow
+        v.state = .active
+        return v
+    }
+    func updateNSView(_ v: NSVisualEffectView, context: Context) {
+        v.material = .hudWindow
+        v.appearance = NSAppearance(named: dark ? .vibrantDark : .vibrantLight)
     }
 }

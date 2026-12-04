@@ -51,7 +51,7 @@ struct SessionDetailView: View {
                         .textSelection(.enabled)
                         .padding(8)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(RoundedRectangle(cornerRadius: 6).fill(Color.black.opacity(0.4)))
+                        .background(RoundedRectangle(cornerRadius: 6).fill(Theme.codeBackground))
                     }
                 }
 

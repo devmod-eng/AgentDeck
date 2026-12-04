@@ -1,18 +1,28 @@
 import SwiftUI
 
+/// Colors for the current theme and accent, read from `Preferences` (observed, so views update live).
+@MainActor
 enum Theme {
-    static let panel = Color(red: 0.075, green: 0.078, blue: 0.09)
-    static let card = Color(red: 0.13, green: 0.135, blue: 0.15)
-    static let cardHover = Color(red: 0.16, green: 0.165, blue: 0.18)
-    static let stroke = Color.white.opacity(0.07)
-    static let accent = Color(red: 0.37, green: 0.92, blue: 0.83)      // mint
-    static let warn = Color(red: 1.0, green: 0.72, blue: 0.30)        // amber
-    static let danger = Color(red: 1.0, green: 0.38, blue: 0.40)
-    static let textPrimary = Color.white.opacity(0.94)
-    static let textSecondary = Color.white.opacity(0.55)
-    static let textTertiary = Color.white.opacity(0.35)
+    private static var p: Preferences { .shared }
+    private static var dark: Bool { p.isDark }
 
-    static let avatarColors: [Color] = [
+    static var panel: Color { dark ? Color(red: 0.075, green: 0.078, blue: 0.09) : Color(red: 0.965, green: 0.965, blue: 0.97) }
+    static var card: Color { dark ? Color(red: 0.13, green: 0.135, blue: 0.15) : .white }
+    static var cardHover: Color { dark ? Color(red: 0.16, green: 0.165, blue: 0.18) : Color(red: 0.93, green: 0.93, blue: 0.94) }
+    static var stroke: Color { dark ? Color.white.opacity(0.07) : Color.black.opacity(0.08) }
+    static var accent: Color { p.accent }
+    /// Text/icons drawn on top of the accent color.
+    static var onAccent: Color { p.accent.isLight ? .black : .white }
+    static var warn: Color { dark ? Color(red: 1.0, green: 0.72, blue: 0.30) : Color(red: 0.85, green: 0.50, blue: 0.0) }
+    static var danger: Color { Color(red: 1.0, green: 0.38, blue: 0.40) }
+    static var textPrimary: Color { dark ? Color.white.opacity(0.94) : Color.black.opacity(0.88) }
+    static var textSecondary: Color { dark ? Color.white.opacity(0.55) : Color.black.opacity(0.55) }
+    static var textTertiary: Color { dark ? Color.white.opacity(0.35) : Color.black.opacity(0.35) }
+    static var subtleFill: Color { dark ? Color.white.opacity(0.08) : Color.black.opacity(0.06) }
+    static var codeBackground: Color { dark ? Color.black.opacity(0.4) : Color.black.opacity(0.05) }
+    static var colorScheme: ColorScheme { dark ? .dark : .light }
+
+    nonisolated static let avatarColors: [Color] = [
         Color(red: 0.36, green: 0.55, blue: 1.0),
         Color(red: 1.0, green: 0.45, blue: 0.62),
         Color(red: 1.0, green: 0.62, blue: 0.25),
@@ -73,5 +83,13 @@ struct Spinner: View {
                 .rotationEffect(.degrees(angle))
         }
         .frame(width: size, height: size)
+    }
+}
+
+extension Color {
+    /// Perceived brightness check, to pick readable text on top of a color.
+    var isLight: Bool {
+        guard let c = NSColor(self).usingColorSpace(.sRGB) else { return true }
+        return (0.299 * c.redComponent + 0.587 * c.greenComponent + 0.114 * c.blueComponent) > 0.6
     }
 }

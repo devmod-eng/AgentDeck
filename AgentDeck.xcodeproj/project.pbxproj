@@ -7,8 +7,11 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		07E9AE75299C3990ADA33786 /* PreferencesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 657FAF8981BA5E7DD7D8DBB6 /* PreferencesTests.swift */; };
 		0F6268F7AB798F11BCE6611A /* DeckView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 666E0CB19A4F5814CE9BF72E /* DeckView.swift */; };
+		2CD61166675E4EFB52ACB8D8 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C84BF1B7D583FB9E18F436A1 /* SettingsView.swift */; };
 		312BE4EF531F95AE3C0E505E /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14D8076CF7433BFCF59E0527 /* Theme.swift */; };
+		4BF215CDB3379761C4141841 /* Preferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = D78419DAECBE580FFFBAD8E8 /* Preferences.swift */; };
 		61159577448A55E06F3E3177 /* SessionRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CC4441411343FC139057427 /* SessionRow.swift */; };
 		746D30107114FDDBF777F4E7 /* StoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A5012EBE5B259C42FA54A2C /* StoreTests.swift */; };
 		76A74C589CF9AAE8E9E8040D /* PixelBot.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0402B3C0A5CBB85DD3A23EB /* PixelBot.swift */; };
@@ -44,6 +47,7 @@
 		2C599133FFA2C6BFE3C73485 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		4A5012EBE5B259C42FA54A2C /* StoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreTests.swift; sourceTree = "<group>"; };
 		5CC4441411343FC139057427 /* SessionRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionRow.swift; sourceTree = "<group>"; };
+		657FAF8981BA5E7DD7D8DBB6 /* PreferencesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesTests.swift; sourceTree = "<group>"; };
 		666E0CB19A4F5814CE9BF72E /* DeckView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckView.swift; sourceTree = "<group>"; };
 		6D587189DB0E504028BE4BEF /* AgentDeckApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentDeckApp.swift; sourceTree = "<group>"; };
 		88DB4E0643779B9599D858CE /* HookServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HookServer.swift; sourceTree = "<group>"; };
@@ -57,6 +61,8 @@
 		AB655D5366478DBE182CC74D /* AgentDeck.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AgentDeck.entitlements; sourceTree = "<group>"; };
 		AE5FB5D7E693DFAC97CA66B4 /* AgentDeckTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AgentDeckTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		B8DBFB8BACE7ABDD50588FB9 /* IntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntegrationTests.swift; sourceTree = "<group>"; };
+		C84BF1B7D583FB9E18F436A1 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		D78419DAECBE580FFFBAD8E8 /* Preferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Preferences.swift; sourceTree = "<group>"; };
 		DE4D50D30276CEAB45E6A4C2 /* AgentDeck.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AgentDeck.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		E50E936B46C253800C065FE2 /* JSONValue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONValue.swift; sourceTree = "<group>"; };
 		E9D1BECAFD07FAE81317B3E4 /* agentdeck-hook.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = "agentdeck-hook.sh"; sourceTree = "<group>"; };
@@ -71,6 +77,7 @@
 				A6E98D191488C3D249CE9BC1 /* PromptCard.swift */,
 				14EEA3A47AC4CD944F3BB026 /* SessionDetailView.swift */,
 				5CC4441411343FC139057427 /* SessionRow.swift */,
+				C84BF1B7D583FB9E18F436A1 /* SettingsView.swift */,
 				14D8076CF7433BFCF59E0527 /* Theme.swift */,
 			);
 			path = UI;
@@ -83,6 +90,7 @@
 				88DB4E0643779B9599D858CE /* HookServer.swift */,
 				E50E936B46C253800C065FE2 /* JSONValue.swift */,
 				95BD70786F6D83F79975FB8B /* Models.swift */,
+				D78419DAECBE580FFFBAD8E8 /* Preferences.swift */,
 				233D0FE97D1A67B68BBC4B75 /* SessionReducer.swift */,
 				93E63EBFFDCC6D95A143AE1A /* SessionStore.swift */,
 				9099D707C7F5981568BA38E6 /* WindowJumper.swift */,
@@ -95,6 +103,7 @@
 			children = (
 				97EBDE3924BEC70C3FB60A2C /* CoreTests.swift */,
 				B8DBFB8BACE7ABDD50588FB9 /* IntegrationTests.swift */,
+				657FAF8981BA5E7DD7D8DBB6 /* PreferencesTests.swift */,
 				4A5012EBE5B259C42FA54A2C /* StoreTests.swift */,
 			);
 			path = AgentDeckTests;
@@ -248,11 +257,13 @@
 				805470018313936EA1819BEB /* JSONValue.swift in Sources */,
 				CB637B27F51C56DA15376C1A /* Models.swift in Sources */,
 				76A74C589CF9AAE8E9E8040D /* PixelBot.swift in Sources */,
+				4BF215CDB3379761C4141841 /* Preferences.swift in Sources */,
 				F4078D272BC89D502450D619 /* PromptCard.swift in Sources */,
 				E5868CA477E3C9D04522DCDF /* SessionDetailView.swift in Sources */,
 				F1CF8353D89B53F38EAE1AF9 /* SessionReducer.swift in Sources */,
 				61159577448A55E06F3E3177 /* SessionRow.swift in Sources */,
 				91E4840223E781CDD277B66E /* SessionStore.swift in Sources */,
+				2CD61166675E4EFB52ACB8D8 /* SettingsView.swift in Sources */,
 				312BE4EF531F95AE3C0E505E /* Theme.swift in Sources */,
 				F63FFE381386BD5F9E64E015 /* WindowJumper.swift in Sources */,
 			);
@@ -264,6 +275,7 @@
 			files = (
 				76E8BFF74399A58DBBC6DD67 /* CoreTests.swift in Sources */,
 				D948CCA9BDDA2A13B7FFD9B8 /* IntegrationTests.swift in Sources */,
+				07E9AE75299C3990ADA33786 /* PreferencesTests.swift in Sources */,
 				746D30107114FDDBF777F4E7 /* StoreTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

@@ -70,15 +70,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var panel: FloatingPanel!
     private var statusItem: NSStatusItem!
     private var anchorTop: CGFloat = 0
+    private var anchorRight: CGFloat = 0
     private var adjusting = false
+    private var settingsWindow: NSWindow?
+    private var appearanceObservation: NSKeyValueObservation?
+    private let prefs = Preferences.shared
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         if ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil { return }
         startServer()
         buildPanel()
         buildStatusItem()
+        observeSystemAppearance()
+        applyPanelPreferences()
         store.onAttentionNeeded = { [weak self] in
-            guard let self else { return }
+            guard let self, self.prefs.bringForward else { return }
             self.appState.collapsed = false
             self.appState.showPanel()
         }
@@ -107,7 +113,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                                   backing: .buffered, defer: false)
         panel.isFloatingPanel = true
         panel.level = .floating
-        panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary]
         panel.isMovableByWindowBackground = true
         panel.backgroundColor = .clear
         panel.isOpaque = false
@@ -130,12 +135,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             panel.setFrameOrigin(NSPoint(x: screen.maxX - size.width - 16, y: screen.maxY - size.height - 12))
         }
         anchorTop = panel.frame.maxY
+        anchorRight = panel.frame.maxX
 
         let nc = NotificationCenter.default
         nc.addObserver(forName: NSWindow.didMoveNotification, object: panel, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated {
                 guard let self, !self.adjusting else { return }
                 self.anchorTop = self.panel.frame.maxY
+                self.anchorRight = self.panel.frame.maxX
             }
         }
         // Grow/shrink downward from the top edge as content changes.
@@ -143,7 +150,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             MainActor.assumeIsolated {
                 guard let self else { return }
                 self.adjusting = true
-                self.panel.setFrameOrigin(NSPoint(x: self.panel.frame.minX, y: self.anchorTop - self.panel.frame.height))
+                // Keep the top-right corner fixed (content height and the width setting both change).
+                self.panel.setFrameOrigin(NSPoint(x: self.anchorRight - self.panel.frame.width,
+                                                  y: self.anchorTop - self.panel.frame.height))
                 self.adjusting = false
             }
         }
@@ -166,6 +175,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.removeAllItems()
         appState.hooksInstalled = HookInstaller.isInstalled()
         menu.addItem(item(panel.isVisible ? "Hide AgentDeck" : "Show AgentDeck", #selector(togglePanel), "d"))
+        menu.addItem(item("Settings…", #selector(openSettings), ","))
         menu.addItem(.separator())
         let status = NSMenuItem(title: appState.hooksInstalled ? "Claude Code hooks: installed" : "Claude Code hooks: not installed",
                                 action: nil, keyEquivalent: "")
@@ -201,6 +211,44 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     @objc private func uninstallHooks() { appState.uninstallHooks() }
     @objc private func setHandBack(_ sender: NSMenuItem) { store.handBackAfter = TimeInterval(sender.tag) }
     @objc private func quit() { NSApp.terminate(nil) }
+
+    @objc private func openSettings() {
+        if settingsWindow == nil {
+            let host = NSHostingController(rootView: SettingsView().environment(store).environment(appState))
+            let window = NSWindow(contentViewController: host)
+            window.title = "AgentDeck Settings"
+            window.styleMask = [.titled, .closable, .miniaturizable]
+            window.isReleasedWhenClosed = false
+            window.setFrameAutosaveName("AgentDeckSettings")
+            if !window.setFrameUsingName("AgentDeckSettings") { window.center() }
+            settingsWindow = window
+        }
+        NSApp.activate()
+        settingsWindow?.makeKeyAndOrderFront(nil)
+    }
+
+    // MARK: Preferences
+
+    /// Re-applies window-level settings whenever they change (Observation-driven).
+    private func applyPanelPreferences() {
+        withObservationTracking {
+            panel.collectionBehavior = prefs.allSpaces
+                ? [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary]
+                : []   // stays on the Space it's on
+        } onChange: { [weak self] in
+            Task { @MainActor in self?.applyPanelPreferences() }
+        }
+    }
+
+    private func observeSystemAppearance() {
+        let update: @MainActor () -> Void = { [weak self] in
+            self?.prefs.systemIsDark = NSApp.effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
+        }
+        update()
+        appearanceObservation = NSApp.observe(\.effectiveAppearance) { _, _ in
+            Task { @MainActor in update() }
+        }
+    }
 
     func applicationWillTerminate(_ notification: Notification) {
         // Release every held prompt so Claude Code falls back to its own UI immediately.

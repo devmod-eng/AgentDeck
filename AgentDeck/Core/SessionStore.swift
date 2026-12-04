@@ -110,7 +110,7 @@ final class SessionStore {
         DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
             MainActor.assumeIsolated { self?.resolve(req.id, with: nil) }
         }
-        if soundEnabled { NSSound(named: "Glass")?.play() }
+        if soundEnabled { Preferences.shared.playAlert() }
         onAttentionNeeded?()
     }
 
