@@ -1,6 +1,16 @@
+*.key
+*.mobileprovision
+*.p12
+*.pem
+*.provisionprofile
 *.xcodeproj/project.xcworkspace/xcuserdata/
 *.xcodeproj/xcuserdata/
+*.xcuserstate
 .DS_Store
+.claude/settings.local.json
+.env
+.env.*
 DerivedData/
 build/
 dist/
+xcuserdata/
