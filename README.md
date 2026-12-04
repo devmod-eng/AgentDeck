@@ -61,3 +61,7 @@ xcodebuild -project AgentDeck.xcodeproj -scheme AgentDeck -derivedDataPath build
 # Render the panel to PNGs for visual review:
 TEST_RUNNER_SNAPSHOT_DIR=/tmp/shots xcodebuild ... test
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
