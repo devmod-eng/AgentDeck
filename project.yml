@@ -1,0 +1,56 @@
+name: AgentDeck
+options:
+  bundleIdPrefix: com.agentdeck
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    CODE_SIGN_IDENTITY: "-"
+    DEVELOPMENT_TEAM: ""
+targets:
+  AgentDeck:
+    type: application
+    platform: macOS
+    sources:
+      - path: AgentDeck
+    info:
+      path: AgentDeck/Info.plist
+      properties:
+        CFBundleDisplayName: AgentDeck
+        LSUIElement: true
+        LSApplicationCategoryType: public.app-category.developer-tools
+        NSAppleEventsUsageDescription: AgentDeck uses Apple Events to bring the Terminal or iTerm tab of a Claude Code session to the front.
+        NSHumanReadableCopyright: ""
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.agentdeck.AgentDeck
+        ENABLE_HARDENED_RUNTIME: YES
+        ENABLE_APP_SANDBOX: NO
+        GENERATE_INFOPLIST_FILE: NO
+  AgentDeckTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: AgentDeckTests
+    dependencies:
+      - target: AgentDeck
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.agentdeck.AgentDeckTests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/AgentDeck.app/Contents/MacOS/AgentDeck"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+schemes:
+  AgentDeck:
+    build:
+      targets:
+        AgentDeck: all
+        AgentDeckTests: [test]
+    test:
+      targets:
+        - AgentDeckTests

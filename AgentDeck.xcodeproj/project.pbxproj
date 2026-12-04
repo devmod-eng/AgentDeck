@@ -1,0 +1,504 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0F6268F7AB798F11BCE6611A /* DeckView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 666E0CB19A4F5814CE9BF72E /* DeckView.swift */; };
+		312BE4EF531F95AE3C0E505E /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14D8076CF7433BFCF59E0527 /* Theme.swift */; };
+		61159577448A55E06F3E3177 /* SessionRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CC4441411343FC139057427 /* SessionRow.swift */; };
+		76A74C589CF9AAE8E9E8040D /* PixelBot.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0402B3C0A5CBB85DD3A23EB /* PixelBot.swift */; };
+		76E8BFF74399A58DBBC6DD67 /* CoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97EBDE3924BEC70C3FB60A2C /* CoreTests.swift */; };
+		805470018313936EA1819BEB /* JSONValue.swift in Sources */ = {isa = PBXBuildFile; fileRef = E50E936B46C253800C065FE2 /* JSONValue.swift */; };
+		91E4840223E781CDD277B66E /* SessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93E63EBFFDCC6D95A143AE1A /* SessionStore.swift */; };
+		AE83AD9A52183B8493A5E283 /* HookInstaller.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D3271BDDA9C8D7E3B9A8C8E /* HookInstaller.swift */; };
+		C39D06964A18AF9CA23AB0EA /* HookServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88DB4E0643779B9599D858CE /* HookServer.swift */; };
+		CB637B27F51C56DA15376C1A /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95BD70786F6D83F79975FB8B /* Models.swift */; };
+		CDC5CF00F273D01A93A41ED1 /* AgentDeckApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D587189DB0E504028BE4BEF /* AgentDeckApp.swift */; };
+		E5868CA477E3C9D04522DCDF /* SessionDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14EEA3A47AC4CD944F3BB026 /* SessionDetailView.swift */; };
+		F1CF8353D89B53F38EAE1AF9 /* SessionReducer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 233D0FE97D1A67B68BBC4B75 /* SessionReducer.swift */; };
+		F4078D272BC89D502450D619 /* PromptCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6E98D191488C3D249CE9BC1 /* PromptCard.swift */; };
+		F63FFE381386BD5F9E64E015 /* WindowJumper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9099D707C7F5981568BA38E6 /* WindowJumper.swift */; };
+		FC3997998EBE564052C8982B /* agentdeck-hook.sh in Resources */ = {isa = PBXBuildFile; fileRef = E9D1BECAFD07FAE81317B3E4 /* agentdeck-hook.sh */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		E322F146A5A346BC7BB0113B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 829342115C44483C1C4BC729 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F6385E4850DBFF3B89FFFE0D;
+			remoteInfo = AgentDeck;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		14D8076CF7433BFCF59E0527 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		14EEA3A47AC4CD944F3BB026 /* SessionDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionDetailView.swift; sourceTree = "<group>"; };
+		233D0FE97D1A67B68BBC4B75 /* SessionReducer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionReducer.swift; sourceTree = "<group>"; };
+		2C599133FFA2C6BFE3C73485 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		5CC4441411343FC139057427 /* SessionRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionRow.swift; sourceTree = "<group>"; };
+		666E0CB19A4F5814CE9BF72E /* DeckView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckView.swift; sourceTree = "<group>"; };
+		6D587189DB0E504028BE4BEF /* AgentDeckApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentDeckApp.swift; sourceTree = "<group>"; };
+		88DB4E0643779B9599D858CE /* HookServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HookServer.swift; sourceTree = "<group>"; };
+		9099D707C7F5981568BA38E6 /* WindowJumper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowJumper.swift; sourceTree = "<group>"; };
+		93E63EBFFDCC6D95A143AE1A /* SessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionStore.swift; sourceTree = "<group>"; };
+		95BD70786F6D83F79975FB8B /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		97EBDE3924BEC70C3FB60A2C /* CoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreTests.swift; sourceTree = "<group>"; };
+		9D3271BDDA9C8D7E3B9A8C8E /* HookInstaller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HookInstaller.swift; sourceTree = "<group>"; };
+		A0402B3C0A5CBB85DD3A23EB /* PixelBot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PixelBot.swift; sourceTree = "<group>"; };
+		A6E98D191488C3D249CE9BC1 /* PromptCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromptCard.swift; sourceTree = "<group>"; };
+		AE5FB5D7E693DFAC97CA66B4 /* AgentDeckTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AgentDeckTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		DE4D50D30276CEAB45E6A4C2 /* AgentDeck.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AgentDeck.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E50E936B46C253800C065FE2 /* JSONValue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONValue.swift; sourceTree = "<group>"; };
+		E9D1BECAFD07FAE81317B3E4 /* agentdeck-hook.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = "agentdeck-hook.sh"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		140AF97BD543A868D285A3E3 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				666E0CB19A4F5814CE9BF72E /* DeckView.swift */,
+				A0402B3C0A5CBB85DD3A23EB /* PixelBot.swift */,
+				A6E98D191488C3D249CE9BC1 /* PromptCard.swift */,
+				14EEA3A47AC4CD944F3BB026 /* SessionDetailView.swift */,
+				5CC4441411343FC139057427 /* SessionRow.swift */,
+				14D8076CF7433BFCF59E0527 /* Theme.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		146C835D6478BDA53A2035FC /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				9D3271BDDA9C8D7E3B9A8C8E /* HookInstaller.swift */,
+				88DB4E0643779B9599D858CE /* HookServer.swift */,
+				E50E936B46C253800C065FE2 /* JSONValue.swift */,
+				95BD70786F6D83F79975FB8B /* Models.swift */,
+				233D0FE97D1A67B68BBC4B75 /* SessionReducer.swift */,
+				93E63EBFFDCC6D95A143AE1A /* SessionStore.swift */,
+				9099D707C7F5981568BA38E6 /* WindowJumper.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		2A19A20A106E79B114EDF545 /* AgentDeckTests */ = {
+			isa = PBXGroup;
+			children = (
+				97EBDE3924BEC70C3FB60A2C /* CoreTests.swift */,
+			);
+			path = AgentDeckTests;
+			sourceTree = "<group>";
+		};
+		64AA1BD02816AC44948E2CFF /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				DE4D50D30276CEAB45E6A4C2 /* AgentDeck.app */,
+				AE5FB5D7E693DFAC97CA66B4 /* AgentDeckTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		670120DE2A7EB1192E335B94 = {
+			isa = PBXGroup;
+			children = (
+				AC651FF2220A85AE38F26FE6 /* AgentDeck */,
+				2A19A20A106E79B114EDF545 /* AgentDeckTests */,
+				64AA1BD02816AC44948E2CFF /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A13E3E2DF830ADAA1EFA3D25 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				6D587189DB0E504028BE4BEF /* AgentDeckApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		AC651FF2220A85AE38F26FE6 /* AgentDeck */ = {
+			isa = PBXGroup;
+			children = (
+				2C599133FFA2C6BFE3C73485 /* Info.plist */,
+				A13E3E2DF830ADAA1EFA3D25 /* App */,
+				146C835D6478BDA53A2035FC /* Core */,
+				AC7149D65EB34AE85760881A /* Resources */,
+				140AF97BD543A868D285A3E3 /* UI */,
+			);
+			path = AgentDeck;
+			sourceTree = "<group>";
+		};
+		AC7149D65EB34AE85760881A /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				E9D1BECAFD07FAE81317B3E4 /* agentdeck-hook.sh */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		71349869952437792F353E70 /* AgentDeckTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CF48BF85437C5EE2E944EAD9 /* Build configuration list for PBXNativeTarget "AgentDeckTests" */;
+			buildPhases = (
+				968E05CB0225DA80E8F57522 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				475318250137BE765BA6F886 /* PBXTargetDependency */,
+			);
+			name = AgentDeckTests;
+			packageProductDependencies = (
+			);
+			productName = AgentDeckTests;
+			productReference = AE5FB5D7E693DFAC97CA66B4 /* AgentDeckTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		F6385E4850DBFF3B89FFFE0D /* AgentDeck */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8349788CDCD59A7BAEC17A3A /* Build configuration list for PBXNativeTarget "AgentDeck" */;
+			buildPhases = (
+				4FDB7F6C84BFD7C58F5F1287 /* Sources */,
+				3E11B8542AD65A531156B20F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AgentDeck;
+			packageProductDependencies = (
+			);
+			productName = AgentDeck;
+			productReference = DE4D50D30276CEAB45E6A4C2 /* AgentDeck.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		829342115C44483C1C4BC729 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					71349869952437792F353E70 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					F6385E4850DBFF3B89FFFE0D = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 19A00758BFDB219F41274DBD /* Build configuration list for PBXProject "AgentDeck" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 670120DE2A7EB1192E335B94;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 64AA1BD02816AC44948E2CFF /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F6385E4850DBFF3B89FFFE0D /* AgentDeck */,
+				71349869952437792F353E70 /* AgentDeckTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		3E11B8542AD65A531156B20F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FC3997998EBE564052C8982B /* agentdeck-hook.sh in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4FDB7F6C84BFD7C58F5F1287 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CDC5CF00F273D01A93A41ED1 /* AgentDeckApp.swift in Sources */,
+				0F6268F7AB798F11BCE6611A /* DeckView.swift in Sources */,
+				AE83AD9A52183B8493A5E283 /* HookInstaller.swift in Sources */,
+				C39D06964A18AF9CA23AB0EA /* HookServer.swift in Sources */,
+				805470018313936EA1819BEB /* JSONValue.swift in Sources */,
+				CB637B27F51C56DA15376C1A /* Models.swift in Sources */,
+				76A74C589CF9AAE8E9E8040D /* PixelBot.swift in Sources */,
+				F4078D272BC89D502450D619 /* PromptCard.swift in Sources */,
+				E5868CA477E3C9D04522DCDF /* SessionDetailView.swift in Sources */,
+				F1CF8353D89B53F38EAE1AF9 /* SessionReducer.swift in Sources */,
+				61159577448A55E06F3E3177 /* SessionRow.swift in Sources */,
+				91E4840223E781CDD277B66E /* SessionStore.swift in Sources */,
+				312BE4EF531F95AE3C0E505E /* Theme.swift in Sources */,
+				F63FFE381386BD5F9E64E015 /* WindowJumper.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		968E05CB0225DA80E8F57522 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				76E8BFF74399A58DBBC6DD67 /* CoreTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		475318250137BE765BA6F886 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F6385E4850DBFF3B89FFFE0D /* AgentDeck */;
+			targetProxy = E322F146A5A346BC7BB0113B /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		2930907BF0471CB90D2D5459 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		3AE017638D9BEA662C123D8F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.agentdeck.AgentDeckTests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AgentDeck.app/Contents/MacOS/AgentDeck";
+			};
+			name = Release;
+		};
+		40B99D044A4B7B36639C8575 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.agentdeck.AgentDeckTests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AgentDeck.app/Contents/MacOS/AgentDeck";
+			};
+			name = Debug;
+		};
+		5ABE7C3F8C445E2A399508F6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = AgentDeck/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.agentdeck.AgentDeck;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		5D0AE4EA8EA1CB6A7B30FF2D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		6B70467D7940FD69B0A641FF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = AgentDeck/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.agentdeck.AgentDeck;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		19A00758BFDB219F41274DBD /* Build configuration list for PBXProject "AgentDeck" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2930907BF0471CB90D2D5459 /* Debug */,
+				5D0AE4EA8EA1CB6A7B30FF2D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8349788CDCD59A7BAEC17A3A /* Build configuration list for PBXNativeTarget "AgentDeck" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5ABE7C3F8C445E2A399508F6 /* Debug */,
+				6B70467D7940FD69B0A641FF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		CF48BF85437C5EE2E944EAD9 /* Build configuration list for PBXNativeTarget "AgentDeckTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				40B99D044A4B7B36639C8575 /* Debug */,
+				3AE017638D9BEA662C123D8F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 829342115C44483C1C4BC729 /* Project object */;
+}
