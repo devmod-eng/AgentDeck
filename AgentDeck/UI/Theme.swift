@@ -33,3 +33,45 @@ enum Theme {
         }
     }
 }
+
+private struct SnapshotModeKey: EnvironmentKey { static let defaultValue = false }
+extension EnvironmentValues {
+    /// ImageRenderer can't draw ScrollView contents; snapshot tests turn scrolling off.
+    var snapshotMode: Bool {
+        get { self[SnapshotModeKey.self] }
+        set { self[SnapshotModeKey.self] = newValue }
+    }
+}
+
+/// A vertical ScrollView capped at `maxHeight` that hugs its content when shorter.
+struct CappedScroll<Content: View>: View {
+    @Environment(\.snapshotMode) private var snapshotMode
+    var maxHeight: CGFloat = 560
+    @ViewBuilder let content: () -> Content
+
+    var body: some View {
+        if snapshotMode {
+            content()
+        } else {
+            ScrollView { content() }
+                .scrollIndicators(.never)
+                .frame(maxHeight: maxHeight)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+}
+
+/// Small spinning arc (pure SwiftUI, so it also renders in snapshots).
+struct Spinner: View {
+    var size: CGFloat = 10
+    var body: some View {
+        TimelineView(.animation(minimumInterval: 1 / 30)) { tl in
+            let angle = tl.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 1) * 360
+            Circle()
+                .trim(from: 0.15, to: 0.85)
+                .stroke(Theme.accent, style: StrokeStyle(lineWidth: 1.6, lineCap: .round))
+                .rotationEffect(.degrees(angle))
+        }
+        .frame(width: size, height: size)
+    }
+}

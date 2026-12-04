@@ -1,0 +1,127 @@
+import AppKit
+import Foundation
+import SwiftUI
+import Testing
+@testable import AgentDeck
+
+final class FakeResponder: HookReplying, @unchecked Sendable {
+    var replies: [Data?] = []
+    var closeHandler: (@Sendable () -> Void)?
+    func respond(_ body: Data?, status: String) { replies.append(body) }
+    func onClose(_ handler: @escaping @Sendable () -> Void) { closeHandler = handler }
+    var replied: Bool { !replies.isEmpty }
+}
+
+@MainActor
+func send(_ store: SessionStore, _ json: String, pid: String = "") -> FakeResponder {
+    let r = FakeResponder()
+    store.handle(HookRequest(headers: ["x-claude-pid": pid, "x-term-program": "vscode"], body: Data(json.utf8)), responder: r)
+    return r
+}
+
+@MainActor
+@Suite struct StoreTests {
+    @Test func nonBlockingEventsReplyImmediately() {
+        let store = SessionStore()
+        let r = send(store, #"{"hook_event_name":"UserPromptSubmit","session_id":"a","cwd":"/x/proj","prompt":"hi"}"#)
+        #expect(r.replies.count == 1 && r.replies[0] == nil)
+        #expect(store.visibleSessions.count == 1)
+        #expect(store.session("a")?.context.termProgram == "vscode")
+    }
+
+    @Test func permissionIsHeldUntilAllowed() throws {
+        let store = SessionStore()
+        let r = send(store, #"{"hook_event_name":"PermissionRequest","session_id":"a","cwd":"/x","tool_name":"Bash","tool_input":{"command":"ls"}}"#)
+        #expect(!r.replied)
+        #expect(store.session("a")?.phase == .needsPermission)
+        let req = try #require(store.pendingRequest(for: "a"))
+        store.allow(req.id)
+        let body = try #require(r.replies.first ?? nil)
+        #expect(JSONValue.parse(body)?["hookSpecificOutput"]?["decision"]?["behavior"]?.string == "allow")
+        #expect(store.pending.isEmpty)
+    }
+
+    @Test func askUserQuestionPermissionIsNotHeldTwice() {
+        let store = SessionStore()
+        let r = send(store, #"{"hook_event_name":"PermissionRequest","session_id":"a","tool_name":"AskUserQuestion","tool_input":{}}"#)
+        #expect(r.replied)
+        #expect(store.pending.isEmpty)
+    }
+
+    @Test func questionAnsweredFromWidget() throws {
+        let store = SessionStore()
+        let r = send(store, #"{"hook_event_name":"PreToolUse","session_id":"a","tool_name":"AskUserQuestion","tool_input":{"questions":[{"question":"Which?","header":"Pick","options":[{"label":"A"},{"label":"B"}]}]}}"#)
+        #expect(!r.replied)
+        let req = try #require(store.pendingRequest(for: "a"))
+        store.answer(req.id, answers: ["Which?": ["B"]])
+        let body = try #require(r.replies.first ?? nil)
+        #expect(JSONValue.parse(body)?["hookSpecificOutput"]?["updatedInput"]?["answers"]?["Which?"]?.string == "B")
+    }
+
+    @Test func handBackAndStopReleaseWithNoDecision() throws {
+        let store = SessionStore()
+        let r1 = send(store, #"{"hook_event_name":"PermissionRequest","session_id":"a","tool_name":"Bash","tool_input":{"command":"ls"}}"#)
+        store.handBack(try #require(store.pendingRequest(for: "a")).id)
+        #expect(r1.replies.count == 1 && r1.replies[0] == nil)
+
+        let r2 = send(store, #"{"hook_event_name":"PermissionRequest","session_id":"a","tool_name":"Bash","tool_input":{"command":"ls"}}"#)
+        _ = send(store, #"{"hook_event_name":"Stop","session_id":"a"}"#)
+        #expect(r2.replies.count == 1 && r2.replies[0] == nil)
+        #expect(store.pending.isEmpty)
+    }
+
+    @Test func dismissHidesUntilUserActsAgain() {
+        let store = SessionStore()
+        _ = send(store, #"{"hook_event_name":"UserPromptSubmit","session_id":"a","prompt":"x"}"#)
+        store.dismiss("a")
+        _ = send(store, #"{"hook_event_name":"PostToolUse","session_id":"a","tool_name":"Read","tool_input":{}}"#)
+        #expect(store.visibleSessions.isEmpty)
+        _ = send(store, #"{"hook_event_name":"UserPromptSubmit","session_id":"a","prompt":"again"}"#)
+        #expect(store.visibleSessions.count == 1)
+    }
+
+    @Test func sessionEndRemoves() {
+        let store = SessionStore()
+        _ = send(store, #"{"hook_event_name":"SessionStart","session_id":"a","source":"startup"}"#)
+        _ = send(store, #"{"hook_event_name":"SessionEnd","session_id":"a","reason":"other"}"#)
+        #expect(store.sessions.isEmpty)
+    }
+}
+
+/// Renders the real panel to PNG for visual review. Set TEST_RUNNER_SNAPSHOT_DIR to enable.
+@MainActor
+@Suite struct SnapshotTests {
+    @Test func renderPanel() throws {
+        guard let dir = ProcessInfo.processInfo.environment["SNAPSHOT_DIR"] else { return }
+        let store = SessionStore()
+        store.soundEnabled = false
+        let todos = #"{"todos":[{"content":"Read transcript","status":"completed","activeForm":"Reading"},{"content":"Cut footage","status":"completed","activeForm":"Cutting"},{"content":"Animations","status":"in_progress","activeForm":"Rendering animations"},{"content":"Export","status":"pending","activeForm":"Exporting"}]}"#
+        _ = send(store, #"{"hook_event_name":"UserPromptSubmit","session_id":"a","cwd":"/x/watch-videos","prompt":"Polish the reel"}"#)
+        _ = send(store, #"{"hook_event_name":"PreToolUse","session_id":"a","tool_name":"TodoWrite","tool_input":\#(todos)}"#)
+        _ = send(store, #"{"hook_event_name":"PreToolUse","session_id":"a","tool_name":"Bash","tool_use_id":"b1","tool_input":{"command":"npx hyperframes render . -o 03.mp4","description":"Rendering frames"}}"#)
+        _ = send(store, #"{"hook_event_name":"UserPromptSubmit","session_id":"b","cwd":"/x/breakdown","prompt":"Break down the reel transcript"}"#)
+        _ = send(store, #"{"hook_event_name":"PreToolUse","session_id":"b","tool_name":"Read","tool_use_id":"r1","tool_input":{"file_path":"/x/transcript.md"}}"#)
+        _ = send(store, #"{"hook_event_name":"PermissionRequest","session_id":"b","cwd":"/x/breakdown","tool_name":"Bash","tool_input":{"command":"rm -rf ./cache && npm run build"}}"#)
+        _ = send(store, #"{"hook_event_name":"UserPromptSubmit","session_id":"c","cwd":"/x/ideas","prompt":"Scout ideas"}"#)
+        _ = send(store, #"{"hook_event_name":"PreToolUse","session_id":"c","tool_name":"AskUserQuestion","tool_input":{"questions":[{"question":"Which hook should I use?","header":"Hook","options":[{"label":"The pain one","description":"Lead with the problem"},{"label":"The number one"}]}]}}"#)
+        _ = send(store, #"{"hook_event_name":"Stop","session_id":"d","cwd":"/x/cheatsheet"}"#)
+
+        let appState = AppState()
+        appState.hooksInstalled = true
+        try render(DeckView().environment(store).environment(appState), to: "\(dir)/panel-list.png")
+        store.selectedSessionId = "a"
+        try render(DeckView().environment(store).environment(appState), to: "\(dir)/panel-detail.png")
+        let empty = SessionStore()
+        appState.hooksInstalled = false
+        try render(DeckView().environment(empty).environment(appState), to: "\(dir)/panel-empty.png")
+    }
+
+    private func render(_ view: some View, to path: String) throws {
+        let renderer = ImageRenderer(content: view.environment(\.snapshotMode, true).padding(20).background(Color(white: 0.3)))
+        renderer.scale = 2
+        let image = try #require(renderer.nsImage)
+        let tiff = try #require(image.tiffRepresentation)
+        let rep = try #require(NSBitmapImageRep(data: tiff))
+        try rep.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: path))
+    }
+}

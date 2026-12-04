@@ -70,14 +70,11 @@ struct DeckView: View {
         } else if store.visibleSessions.isEmpty {
             EmptyStateView()
         } else {
-            ScrollView {
+            CappedScroll {
                 VStack(spacing: 6) {
                     ForEach(store.visibleSessions) { s in SessionRow(session: s) }
                 }
             }
-            .scrollIndicators(.never)
-            .frame(maxHeight: 560)
-            .fixedSize(horizontal: false, vertical: true)
         }
     }
 }

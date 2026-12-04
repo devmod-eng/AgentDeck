@@ -6,7 +6,7 @@ struct SessionDetailView: View {
     let session: Session
 
     var body: some View {
-        ScrollView {
+        CappedScroll {
             VStack(alignment: .leading, spacing: 10) {
                 HStack(alignment: .top) {
                     SessionSummary(session: session, avatarSize: 38)
@@ -62,9 +62,6 @@ struct SessionDetailView: View {
                     .padding(.horizontal, 4)
             }
         }
-        .scrollIndicators(.never)
-        .frame(maxHeight: 560)
-        .fixedSize(horizontal: false, vertical: true)
     }
 
     private func section<C: View>(_ title: String, @ViewBuilder _ content: () -> C) -> some View {
@@ -85,7 +82,7 @@ struct SessionDetailView: View {
             Group {
                 switch t.status {
                 case .completed: Image(systemName: "checkmark.circle.fill").foregroundStyle(Theme.accent)
-                case .inProgress: ProgressView().controlSize(.mini).tint(Theme.accent)
+                case .inProgress: Spinner()
                 case .pending: Image(systemName: "circle").foregroundStyle(Theme.textTertiary)
                 }
             }
@@ -111,7 +108,7 @@ struct SessionDetailView: View {
                 .lineLimit(1)
             Spacer(minLength: 4)
             if step.state == .running {
-                ProgressView().controlSize(.mini).tint(Theme.accent)
+                Spinner()
             } else if step.state == .failed {
                 Image(systemName: "exclamationmark.triangle.fill").font(.system(size: 9)).foregroundStyle(Theme.danger)
             }

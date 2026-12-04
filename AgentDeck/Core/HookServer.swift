@@ -6,8 +6,18 @@ struct HookRequest: Sendable {
     let body: Data
 }
 
+/// Something that can answer a hook request (an HTTP connection, or a fake in tests).
+protocol HookReplying: AnyObject, Sendable {
+    func respond(_ body: Data?, status: String)
+    func onClose(_ handler: @escaping @Sendable () -> Void)
+}
+
+extension HookReplying {
+    func respond(_ body: Data?) { respond(body, status: "200 OK") }
+}
+
 /// One held HTTP connection. `respond` may be called once; later calls are ignored.
-final class HookResponder: @unchecked Sendable {
+final class HookResponder: HookReplying, @unchecked Sendable {
     private let connection: NWConnection
     private let lock = NSLock()
     private var finished = false
@@ -22,7 +32,7 @@ final class HookResponder: @unchecked Sendable {
         lock.withLock { closeHandler = handler }
     }
 
-    func respond(_ body: Data?, status: String = "200 OK") {
+    func respond(_ body: Data?, status: String) {
         let shouldSend: Bool = lock.withLock {
             if finished { return false }
             finished = true

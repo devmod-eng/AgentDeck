@@ -21,7 +21,7 @@ final class SessionStore {
     /// Called whenever a new prompt needs the user (to surface the panel).
     var onAttentionNeeded: (() -> Void)?
 
-    @ObservationIgnored private var responders: [UUID: HookResponder] = [:]
+    @ObservationIgnored private var responders: [UUID: any HookReplying] = [:]
     @ObservationIgnored private var dismissed: Set<String> = []
     @ObservationIgnored private var colorCounter = 0
     @ObservationIgnored private var livenessTimer: Timer?
@@ -40,7 +40,7 @@ final class SessionStore {
 
     // MARK: Incoming hooks
 
-    func handle(_ request: HookRequest, responder: HookResponder) {
+    func handle(_ request: HookRequest, responder: any HookReplying) {
         guard let payload = JSONValue.parse(request.body) else { responder.respond(nil); return }
         let event = HookEvent(payload: payload)
         let context = HookContext(headers: request.headers)
@@ -98,7 +98,7 @@ final class SessionStore {
 
     // MARK: Prompts
 
-    private func hold(_ req: PendingRequest, responder: HookResponder) {
+    private func hold(_ req: PendingRequest, responder: any HookReplying) {
         releasePending(for: req.sessionId)   // only one open prompt per session
         pending.append(req)
         responders[req.id] = responder
