@@ -177,6 +177,7 @@ enum SessionReducer {
         case "WebSearch": return ("globe", "Searching the web: \(input["query"]?.string?.truncated(30) ?? "")")
         case "Task", "Agent": return ("person.2", "Delegating: \(input["description"]?.string?.truncated(36) ?? "subtask")")
         case "AskUserQuestion": return ("questionmark.bubble", "Asking you a question")
+        case "ToolSearch": return ("shippingbox", "Loading tools")
         case "Skill": return ("sparkles", "Using skill \(input["skill"]?.string ?? "")")
         default:
             if tool.hasPrefix("mcp__") {
