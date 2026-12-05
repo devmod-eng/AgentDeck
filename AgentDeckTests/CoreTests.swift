@@ -116,6 +116,17 @@ private func newSession() -> Session {
         #expect(Array(hooks.keys) == ["Stop"])
         #expect(HookInstaller.removed(HookInstaller.merged([:], command: cmd)).isEmpty)
     }
+
+    @Test func detectsPartialInstallForUninstall() {
+        let full = HookInstaller.merged([:], command: cmd)
+        var hooks = full["hooks"] as! [String: Any]
+        hooks.removeValue(forKey: "Stop")
+        let partial: [String: Any] = ["hooks": hooks]
+        #expect(!HookInstaller.isInstalled(in: partial))
+        #expect(HookInstaller.hasAnyHook(in: partial))
+        #expect(!HookInstaller.hasAnyHook(in: HookInstaller.removed(partial)))
+        #expect(!HookInstaller.hasAnyHook(in: ["hooks": ["Stop": [["hooks": [["command": "say done"]]]]]]))
+    }
 }
 
 @Suite struct SettingsParseTests {

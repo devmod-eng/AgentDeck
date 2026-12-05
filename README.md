@@ -116,9 +116,15 @@ The first time you use ↗ on a Terminal or iTerm2 session, macOS asks for permi
 
 ### Uninstalling
 
-1. Menu bar icon → **Remove Claude Code hooks…** (this also saves a backup first).
-2. Quit AgentDeck and delete `AgentDeck.app`.
-3. Optionally remove its support folder: `rm -rf ~/.agentdeck`.
+Menu bar icon → **Uninstall AgentDeck…** (also in **Settings**, at the bottom). It removes the Claude Code hooks (backing up `~/.claude/settings.json` first), the login item, `~/.agentdeck` and your AgentDeck settings, then moves the app to the Trash and quits.
+
+Can't find the menu bar icon? On a crowded menu bar it can be hidden behind the notch. Run this in Terminal instead. It does the same thing and also quits AgentDeck if it's running:
+
+```sh
+/Applications/AgentDeck.app/Contents/MacOS/AgentDeck --uninstall
+```
+
+> Don't just drag the app to the Trash. That leaves the hooks in `~/.claude/settings.json`, and Claude Code keeps calling them.
 
 ## Using AgentDeck
 

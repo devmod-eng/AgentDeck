@@ -4,6 +4,9 @@ import SwiftUI
 @main
 enum AgentDeckMain {
     static func main() {
+        if CommandLine.arguments.contains("--uninstall") {
+            exit(Uninstaller.runFromCommandLine())
+        }
         let app = NSApplication.shared
         let delegate = AppDelegate()
         app.delegate = delegate
@@ -43,6 +46,25 @@ final class AppState {
                    + (backup.map { "\n\nBackup: \($0.path)" } ?? ""))
         } catch {
             notify("Couldn't remove hooks", error.localizedDescription, style: .warning)
+        }
+    }
+
+    func uninstallApp() {
+        let confirm = NSAlert()
+        confirm.messageText = "Uninstall AgentDeck?"
+        confirm.informativeText = "This removes the Claude Code hooks (a backup of settings.json is kept), "
+            + "the login item, ~/.agentdeck and your AgentDeck settings, then moves AgentDeck to the Trash and quits."
+        confirm.alertStyle = .warning
+        confirm.addButton(withTitle: "Uninstall")
+        confirm.addButton(withTitle: "Cancel")
+        NSApp.activate()
+        guard confirm.runModal() == .alertFirstButtonReturn else { return }
+        do {
+            try Uninstaller.run(trashApp: true)
+            NSApp.terminate(nil)
+        } catch {
+            hooksInstalled = HookInstaller.isInstalled()
+            notify("Couldn't uninstall", error.localizedDescription, style: .warning)
         }
     }
 
@@ -197,6 +219,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         hb.submenu = handBack
         menu.addItem(hb)
         menu.addItem(.separator())
+        menu.addItem(item("Uninstall AgentDeck…", #selector(uninstallApp)))
         menu.addItem(item("Quit AgentDeck", #selector(quit), "q"))
     }
 
@@ -210,6 +233,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     @objc private func installHooks() { appState.installHooks() }
     @objc private func uninstallHooks() { appState.uninstallHooks() }
     @objc private func setHandBack(_ sender: NSMenuItem) { store.handBackAfter = TimeInterval(sender.tag) }
+    @objc private func uninstallApp() { appState.uninstallApp() }
     @objc private func quit() { NSApp.terminate(nil) }
 
     @objc private func openSettings() {

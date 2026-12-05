@@ -84,6 +84,7 @@ enum HookInstaller {
     static func uninstall() throws -> URL? {
         guard FileManager.default.fileExists(atPath: settingsFile.path) else { return nil }
         let current = try loadSettingsForWrite()
+        guard hasAnyHook(in: current) else { return nil }
         let backup = try backupSettings()
         try writeSettings(removed(current))
         return backup
@@ -96,6 +97,12 @@ enum HookInstaller {
         return events.allSatisfy { ev in
             (hooks[ev.0] as? [[String: Any]] ?? []).contains(where: isOurs)
         }
+    }
+
+    /// True if any AgentDeck hook is present, even a partial install.
+    static func hasAnyHook(in settings: [String: Any]) -> Bool {
+        guard let hooks = settings["hooks"] as? [String: Any] else { return false }
+        return hooks.values.contains { ($0 as? [[String: Any]] ?? []).contains(where: isOurs) }
     }
 
     static func merged(_ settings: [String: Any], command: String) -> [String: Any] {

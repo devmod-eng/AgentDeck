@@ -113,6 +113,7 @@ struct SettingsView: View {
 
             Section {
                 HStack {
+                    Button("Uninstall AgentDeck…", role: .destructive) { app.uninstallApp() }
                     Spacer()
                     Button("Reset to Defaults") {
                         prefs.resetToDefaults()
