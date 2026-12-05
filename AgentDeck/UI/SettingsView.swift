@@ -155,14 +155,14 @@ struct PanelPreview: View {
     private var prefs: Preferences { .shared }
 
     private var sample: Session {
-        var s = Session(id: "preview", cwd: "/demo/watch-videos", startedAt: .now, lastEventAt: .now, colorIndex: 0)
-        s.firstPrompt = "Polish the reel"
+        var s = Session(id: "preview", cwd: "/demo/checkout-api", startedAt: .now, lastEventAt: .now, colorIndex: 0)
+        s.firstPrompt = "Add rate limiting"
         s.phase = .working
-        s.activity = "Rendering frames"
+        s.activity = "Running tests"
         s.tasks = [
-            AgentTask(id: "1", subject: "Cut footage", status: .completed),
-            AgentTask(id: "2", subject: "Animations", activeForm: "Rendering animations", status: .inProgress),
-            AgentTask(id: "3", subject: "Export", status: .pending),
+            AgentTask(id: "1", subject: "Add token bucket", status: .completed),
+            AgentTask(id: "2", subject: "Write tests", activeForm: "Writing tests", status: .inProgress),
+            AgentTask(id: "3", subject: "Update docs", status: .pending),
         ]
         return s
     }

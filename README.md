@@ -1,67 +1,180 @@
-# AgentDeck
+<p align="center">
+  <img src="docs/images/panel-list.png" width="380" alt="AgentDeck panel showing four Claude Code sessions: one running tests with task progress, one waiting for a permission, one asking a question, and one idle">
+</p>
 
-A floating macOS widget that watches every running Claude Code session.
+<h1 align="center">AgentDeck</h1>
 
-- **See them all.** Each session gets a little robot, its current step, and task progress (`2/4 Animations`).
-- **Drill in.** Click a session to see its task checklist, recent steps, and last terminal command.
-- **Answer from the widget.** Allow / Deny permission prompts and pick answers to Claude's questions without switching windows. "In terminal" hands the prompt back to Claude Code's own UI.
-- **Jump or dismiss.** ↗ focuses the session's VS Code / Cursor window (by folder) or its exact Terminal / iTerm2 tab (by tty). ✕ hides it until you prompt that session again.
+<p align="center">
+  A small floating panel for macOS that shows every Claude Code session you have running.<br>
+  See what each agent is doing, approve its requests, and answer its questions without leaving the window you're in.
+</p>
 
-## Install
+<p align="center">
+  <img alt="macOS 14+" src="https://img.shields.io/badge/macOS-14%2B-black?logo=apple">
+  <img alt="Swift 6" src="https://img.shields.io/badge/Swift-6-orange?logo=swift&logoColor=white">
+  <img alt="MIT License" src="https://img.shields.io/badge/license-MIT-blue">
+</p>
+
+---
+
+## Why
+
+When several Claude Code agents run at once, across terminal tabs, VS Code windows, and Cursor, it's easy to lose track. One agent waits on a permission prompt you can't see, another has finished, and a third is asking you a question in a tab you closed an hour ago.
+
+AgentDeck sits in the corner of your screen and keeps all of them in one place.
+
+## Features
+
+- **Every session at a glance.** Each session gets its own little robot, its current step, and its task progress (`2/4 Write tests`) with a progress bar.
+- **Approve from the panel.** Permission requests appear right in the session's card: **Allow**, **Deny**, or **In terminal** to hand the prompt back to Claude Code.
+- **Answer questions.** When Claude asks you to choose between options, pick an answer in the panel and press **Send**.
+- **Drill into a session.** Click a card to see its task checklist, recent steps, and the last terminal command it ran.
+- **Jump to it.** ↗ brings forward the right Terminal or iTerm2 tab, or the VS Code / Cursor / Windsurf window for that project.
+- **Get nudged.** A sound and a "2 waiting" badge tell you when an agent needs you, and the robot's antenna blinks.
+- **Make it yours.** Dark, light, or match-system theme, any accent color, panel opacity with background blur, panel width, and more.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/images/panel-detail.png" alt="Session detail with task checklist, recent steps and last terminal command"><br>
+      <sub><b>Session detail:</b> tasks, recent steps, last command</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/images/panel-light.png" alt="The panel in light theme with a purple accent color"><br>
+      <sub><b>Light theme</b> with a custom accent color</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="docs/images/settings.png" alt="Settings window with appearance, alerts, behavior and Claude Code sections"><br>
+      <sub><b>Settings</b> (⌘,) with a live preview</sub>
+    </td>
+    <td align="center" valign="top">
+      <img src="docs/images/panel-empty.png" alt="First run screen offering to install Claude Code hooks"><br>
+      <sub><b>First run:</b> one click connects Claude Code</sub>
+    </td>
+  </tr>
+</table>
+
+## Installation
+
+### Requirements
+
+- macOS 14 Sonoma or later
+- Xcode 16 or later (to build)
+- [Claude Code](https://docs.claude.com/en/docs/claude-code) installed
+
+### 1. Build the app
 
 ```sh
-./scripts/build.sh          # builds dist/AgentDeck.app (needs Xcode + xcodegen)
+git clone <this-repo-url> AgentDeck
+cd AgentDeck
+./scripts/build.sh
+```
+
+This creates `dist/AgentDeck.app`. Drag it into `/Applications` (recommended), or run it in place:
+
+```sh
 open dist/AgentDeck.app
 ```
 
-Then click **Install hooks** in the widget (or the menu bar icon → *Install Claude Code hooks…*).
-This merges AgentDeck's entries into `~/.claude/settings.json` after saving a backup
-next to it (`settings.json.agentdeck-backup-…`). Your other settings and hooks are kept;
-the file is re-written with sorted keys. *Remove Claude Code hooks…* takes them out again.
+You can also open `AgentDeck.xcodeproj` in Xcode and press **Run**.
 
-Sessions started (or resumed) after installing show up automatically.
+> AgentDeck lives in the menu bar and has no Dock icon. Look for the AgentDeck icon at the top right of your screen.
+
+### 2. Connect Claude Code
+
+The first time you open AgentDeck, the panel shows **Connect Claude Code**. Click **Install hooks**. You can also do this from the menu bar icon → **Install Claude Code hooks…**.
+
+This adds AgentDeck's entries to `~/.claude/settings.json`:
+
+- A backup of the file is saved next to it first (`settings.json.agentdeck-backup-…`).
+- Your existing settings and hooks are kept.
+- If the file isn't valid JSON, AgentDeck refuses to touch it and tells you.
+
+### 3. Start a session
+
+Start (or resume) any Claude Code session, in a terminal, VS Code, or Cursor. It appears in the panel within a moment. Sessions that were already running before you installed the hooks show up the next time you send them a prompt.
+
+### 4. Optional
+
+Open **Settings…** (⌘,) from the menu bar icon and turn on **Launch AgentDeck at login**.
+
+The first time you use ↗ on a Terminal or iTerm2 session, macOS asks for permission to control that app. Allow it so AgentDeck can switch to the right tab.
+
+### Uninstalling
+
+1. Menu bar icon → **Remove Claude Code hooks…** (this also saves a backup first).
+2. Quit AgentDeck and delete `AgentDeck.app`.
+3. Optionally remove its support folder: `rm -rf ~/.agentdeck`.
+
+## Using AgentDeck
+
+| Action | How |
+| --- | --- |
+| Show / hide the panel | Menu bar icon → **Show/Hide** (⌘D), or ✕ on the panel |
+| Collapse to just the header | ⌃ button in the panel header |
+| See a session's details | Click its card; ‹ goes back |
+| Approve or deny a request | **Allow** / **Deny** in the card |
+| Answer in Claude Code instead | **In terminal** / **Answer in terminal** |
+| Go to the session's window | ↗ on the card |
+| Hide a finished session | ✕ on the card (it comes back if you prompt it again) |
+| Mute alerts | Speaker button in the panel header |
 
 ## Settings
 
-Menu bar icon → **Settings…** (⌘,). Changes apply to the panel immediately.
+Menu bar icon → **Settings…** (⌘,). Changes apply to the panel right away.
 
-- **Appearance:** Dark / Light / Match system theme, accent color (presets or any custom color), panel opacity (with background blur), panel width, robot avatars on or off, robot animation, plus a live preview.
+- **Appearance:** theme (Dark / Light / Match system), accent color (presets or any custom color), panel opacity, panel width, robot avatars, robot animation.
 - **Alerts:** sound on or off, which sound, and whether the panel comes forward when an agent needs you.
-- **Behavior:** hand-back timeout, show on all Spaces and full-screen apps, launch at login.
+- **Behavior:** how long to wait before handing an unanswered prompt back to the terminal, show on all Spaces and over full-screen apps, launch at login.
 - **Claude Code:** hook status, with Install / Remove.
 - **Reset to Defaults.**
 
 ## How it works
 
-Claude Code hooks run `~/.agentdeck/agentdeck-hook.sh`, which POSTs the event JSON to the app on
-`127.0.0.1:47823` with a per-machine token (`~/.agentdeck/token`). Permission requests and
-`AskUserQuestion` calls are held open until you answer in the widget; the app then replies with
-Claude Code's documented decision JSON.
+```
+Claude Code ──hook──▶ ~/.agentdeck/agentdeck-hook.sh ──HTTP (localhost)──▶ AgentDeck
+            ◀──────────────── decision (Allow / Deny / answer) ◀──────────────┘
+```
 
-**Safety**
+Claude Code runs a small hook script on each event: session start, prompts, tool use, permission requests, task updates, and stop. The script sends the event to AgentDeck at `127.0.0.1:47823`, together with a random per-machine token stored in `~/.agentdeck/token`.
 
-- If AgentDeck isn't running, the hook prints nothing and exits 0. Claude Code behaves as if it weren't there. Each hook adds about 25 ms.
-- The widget never auto-denies. An unanswered prompt is handed back to the terminal after 2 minutes (configurable in the menu bar), and quitting the app releases every held prompt.
-- While a prompt is held in the widget, the terminal shows nothing for it until you answer or hand it back.
+For most events AgentDeck replies immediately. Permission requests and questions are held open until you answer in the panel. AgentDeck then replies with Claude Code's documented decision format.
 
-## Limits
+### Safety
 
-- Jumping to VS Code focuses the window for the session's folder, not a specific integrated-terminal tab.
-- Answering Claude's questions from the widget follows Claude Code's documented hook format, and the Allow reply was verified against a real Claude Code session. The question path has not yet been confirmed in a live interactive session, because headless mode doesn't offer that tool. If it misbehaves, use "Answer in terminal".
-- Multi-select question answers are sent as comma-separated labels. This format is undocumented.
-- One prompt per session at a time. If a session raises a second permission request while one is open (parallel tool calls or subagents), the first is handed back to the terminal.
-- Install refuses to touch a `settings.json` that isn't valid JSON.
-- Task progress comes from Claude Code's task tools (`TaskCreate`/`TaskUpdate`, or `TodoWrite`). Sessions that don't make tasks show their status instead.
+- **AgentDeck never gets in Claude Code's way.** If the app isn't running, the hook exits silently and Claude Code behaves as if it weren't there. Each hook call adds about 25 ms.
+- **AgentDeck never denies anything on its own.** If you don't answer, the prompt goes back to the terminal after 2 minutes (configurable). Quitting the app releases every held prompt.
+- **Nothing leaves your Mac.** The server only listens on localhost and needs the token.
+- While a prompt is held in the panel, the terminal shows nothing for it until you answer or hand it back.
+
+## Known limits
+
+- For VS Code, Cursor, and Windsurf, ↗ brings forward the project's window, not a specific integrated-terminal tab.
+- Answering Claude's questions from the panel follows Claude Code's documented hook format, but hasn't yet been confirmed in a live interactive session. If it misbehaves, use **Answer in terminal**.
+- Answers to multiple-choice questions are sent as comma-separated labels. This format is undocumented.
+- One prompt per session at a time. If a session raises a second permission request while one is open, the first goes back to the terminal.
+- Task progress comes from Claude Code's task tools (`TaskCreate` / `TaskUpdate`, or `TodoWrite`). Sessions that don't create tasks show their status instead.
 
 ## Development
 
+The Xcode project is generated from `project.yml` with [XcodeGen](https://github.com/yonaskolb/XcodeGen). The generated project is committed, so you only need XcodeGen if you change `project.yml`.
+
 ```sh
-xcodegen generate
+xcodegen generate   # only after editing project.yml
 xcodebuild -project AgentDeck.xcodeproj -scheme AgentDeck -derivedDataPath build test
-# Render the panel to PNGs for visual review:
-TEST_RUNNER_SNAPSHOT_DIR=/tmp/shots xcodebuild ... test
+```
+
+To regenerate the screenshots in `docs/images`:
+
+```sh
+TEST_RUNNER_SNAPSHOT_DIR="$PWD/docs/images" \
+  xcodebuild -project AgentDeck.xcodeproj -scheme AgentDeck -derivedDataPath build test
 ```
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT © DevMod LTD. See [LICENSE](LICENSE).

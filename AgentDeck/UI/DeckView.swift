@@ -4,6 +4,7 @@ struct DeckView: View {
     @Environment(SessionStore.self) private var store
     @Environment(AppState.self) private var app
     private var prefs: Preferences { .shared }
+    @Environment(\.snapshotMode) private var snapshotMode
 
     var body: some View {
         VStack(spacing: 0) {
@@ -18,7 +19,7 @@ struct DeckView: View {
         .frame(width: prefs.panelWidth)
         .background(
             ZStack {
-                if prefs.panelOpacity < 1 { VisualEffectBackground(dark: prefs.isDark) }
+                if prefs.panelOpacity < 1 && !snapshotMode { VisualEffectBackground(dark: prefs.isDark) }
                 Theme.panel.opacity(prefs.panelOpacity)
             }
         )

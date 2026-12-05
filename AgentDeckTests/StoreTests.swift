@@ -93,34 +93,45 @@ func send(_ store: SessionStore, _ json: String, pid: String = "") -> FakeRespon
 @Suite struct SnapshotTests {
     @Test func renderPanel() throws {
         guard let dir = ProcessInfo.processInfo.environment["SNAPSHOT_DIR"] else { return }
+        // Render with the default look, then put the user's saved settings back.
+        let defaults = UserDefaults.standard
+        let keys = Array(Preferences.defaults.keys) + ["soundEnabled"]
+        let stored = defaults.persistentDomain(forName: Bundle.main.bundleIdentifier ?? "") ?? [:]
+        let saved = keys.map { stored[$0] }
+        let prefs = Preferences.shared
+        prefs.resetToDefaults()
+        prefs.panelOpacity = 1
+        defer {
+            for (key, value) in zip(keys, saved) {
+                if let value { defaults.set(value, forKey: key) } else { defaults.removeObject(forKey: key) }
+            }
+        }
         let store = SessionStore()
-        store.soundEnabled = false
-        let todos = #"{"todos":[{"content":"Read transcript","status":"completed","activeForm":"Reading"},{"content":"Cut footage","status":"completed","activeForm":"Cutting"},{"content":"Animations","status":"in_progress","activeForm":"Rendering animations"},{"content":"Export","status":"pending","activeForm":"Exporting"}]}"#
-        _ = send(store, #"{"hook_event_name":"UserPromptSubmit","session_id":"a","cwd":"/x/watch-videos","prompt":"Polish the reel"}"#)
+        store.soundEnabled = true
+        let todos = #"{"todos":[{"content":"Map the API routes","status":"completed","activeForm":"Mapping routes"},{"content":"Add token bucket","status":"completed","activeForm":"Adding token bucket"},{"content":"Write tests","status":"in_progress","activeForm":"Writing tests"},{"content":"Update docs","status":"pending","activeForm":"Updating docs"}]}"#
+        _ = send(store, #"{"hook_event_name":"UserPromptSubmit","session_id":"a","cwd":"/x/checkout-api","prompt":"Add rate limiting to the API"}"#)
         _ = send(store, #"{"hook_event_name":"PreToolUse","session_id":"a","tool_name":"TodoWrite","tool_input":\#(todos)}"#)
-        _ = send(store, #"{"hook_event_name":"PreToolUse","session_id":"a","tool_name":"Bash","tool_use_id":"b1","tool_input":{"command":"npx hyperframes render . -o 03.mp4","description":"Rendering frames"}}"#)
-        _ = send(store, #"{"hook_event_name":"UserPromptSubmit","session_id":"b","cwd":"/x/breakdown","prompt":"Break down the reel transcript"}"#)
-        _ = send(store, #"{"hook_event_name":"PreToolUse","session_id":"b","tool_name":"Read","tool_use_id":"r1","tool_input":{"file_path":"/x/transcript.md"}}"#)
-        _ = send(store, #"{"hook_event_name":"PermissionRequest","session_id":"b","cwd":"/x/breakdown","tool_name":"Bash","tool_input":{"command":"rm -rf ./cache && npm run build"}}"#)
-        _ = send(store, #"{"hook_event_name":"UserPromptSubmit","session_id":"c","cwd":"/x/ideas","prompt":"Scout ideas"}"#)
-        _ = send(store, #"{"hook_event_name":"PreToolUse","session_id":"c","tool_name":"AskUserQuestion","tool_input":{"questions":[{"question":"Which hook should I use?","header":"Hook","options":[{"label":"The pain one","description":"Lead with the problem"},{"label":"The number one"}]}]}}"#)
-        _ = send(store, #"{"hook_event_name":"Stop","session_id":"d","cwd":"/x/cheatsheet"}"#)
+        _ = send(store, #"{"hook_event_name":"PreToolUse","session_id":"a","tool_name":"Bash","tool_use_id":"b1","tool_input":{"command":"npm test -- ratelimit","description":"Running rate limit tests"}}"#)
+        _ = send(store, #"{"hook_event_name":"UserPromptSubmit","session_id":"b","cwd":"/x/docs-site","prompt":"Fix the broken links in the docs"}"#)
+        _ = send(store, #"{"hook_event_name":"PreToolUse","session_id":"b","tool_name":"Read","tool_use_id":"r1","tool_input":{"file_path":"/x/docs-site/guide.md"}}"#)
+        _ = send(store, #"{"hook_event_name":"PermissionRequest","session_id":"b","cwd":"/x/docs-site","tool_name":"Bash","tool_input":{"command":"rm -rf .cache && npm run build"}}"#)
+        _ = send(store, #"{"hook_event_name":"UserPromptSubmit","session_id":"c","cwd":"/x/mobile-app","prompt":"Set up push notifications"}"#)
+        _ = send(store, #"{"hook_event_name":"PreToolUse","session_id":"c","tool_name":"AskUserQuestion","tool_input":{"questions":[{"question":"Which push provider should I use?","header":"Provider","options":[{"label":"APNs directly","description":"No extra service"},{"label":"Firebase","description":"Also covers Android"}]}]}}"#)
+        _ = send(store, #"{"hook_event_name":"Stop","session_id":"d","cwd":"/x/landing-page"}"#)
 
         let appState = AppState()
         appState.hooksInstalled = true
         try render(DeckView().environment(store).environment(appState), to: "\(dir)/panel-list.png")
         store.selectedSessionId = "a"
         try render(DeckView().environment(store).environment(appState), to: "\(dir)/panel-detail.png")
-        // Light theme + custom accent (restore the shared prefs afterwards).
-        let prefs = Preferences.shared
-        let (oldMode, oldAccent) = (prefs.themeMode, prefs.accentHex)
+        store.selectedSessionId = nil
+        try renderInWindow(SettingsView().environment(store).environment(appState), to: "\(dir)/settings.png")
+        // Light theme + custom accent.
         prefs.themeMode = .light
         prefs.accentHex = "#A78BFA"
-        store.selectedSessionId = nil
         try render(DeckView().environment(store).environment(appState), to: "\(dir)/panel-light.png")
-        try renderInWindow(SettingsView().environment(store).environment(appState), to: "\(dir)/settings.png")
-        prefs.themeMode = oldMode
-        prefs.accentHex = oldAccent
+        prefs.themeMode = .dark
+        prefs.accentHex = "#5EEAD4"
 
         let empty = SessionStore()
         appState.hooksInstalled = false
@@ -137,14 +148,19 @@ func send(_ store: SessionStore, _ json: String, pid: String = "") -> FakeRespon
         window.orderBack(nil)
         host.layoutSubtreeIfNeeded()
         RunLoop.main.run(until: Date().addingTimeInterval(0.6))
-        let rep = try #require(host.bitmapImageRepForCachingDisplay(in: host.bounds))
+        window.appearance = NSAppearance(named: .darkAqua)
+        let rep = try #require(NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: Int(host.bounds.width * 2),
+                                                pixelsHigh: Int(host.bounds.height * 2), bitsPerSample: 8,
+                                                samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
+                                                colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0))
+        rep.size = host.bounds.size
         host.cacheDisplay(in: host.bounds, to: rep)
         window.orderOut(nil)
         try rep.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: path))
     }
 
     private func render(_ view: some View, to path: String) throws {
-        let renderer = ImageRenderer(content: view.environment(\.snapshotMode, true).padding(20).background(Color(white: 0.3)))
+        let renderer = ImageRenderer(content: view.environment(\.snapshotMode, true).padding(28).background(LinearGradient(colors: [Color(red: 0.16, green: 0.20, blue: 0.32), Color(red: 0.30, green: 0.22, blue: 0.40)], startPoint: .topLeading, endPoint: .bottomTrailing)))
         renderer.scale = 2
         let image = try #require(renderer.nsImage)
         let tiff = try #require(image.tiffRepresentation)
