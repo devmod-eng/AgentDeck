@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		02B34ABD6E72D3311770B73F /* Uninstaller.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6326DBB836E09C71A1693683 /* Uninstaller.swift */; };
 		07E9AE75299C3990ADA33786 /* PreferencesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 657FAF8981BA5E7DD7D8DBB6 /* PreferencesTests.swift */; };
 		0F6268F7AB798F11BCE6611A /* DeckView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 666E0CB19A4F5814CE9BF72E /* DeckView.swift */; };
 		2CD61166675E4EFB52ACB8D8 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C84BF1B7D583FB9E18F436A1 /* SettingsView.swift */; };
@@ -47,6 +48,7 @@
 		2C599133FFA2C6BFE3C73485 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		4A5012EBE5B259C42FA54A2C /* StoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreTests.swift; sourceTree = "<group>"; };
 		5CC4441411343FC139057427 /* SessionRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionRow.swift; sourceTree = "<group>"; };
+		6326DBB836E09C71A1693683 /* Uninstaller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Uninstaller.swift; sourceTree = "<group>"; };
 		657FAF8981BA5E7DD7D8DBB6 /* PreferencesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesTests.swift; sourceTree = "<group>"; };
 		666E0CB19A4F5814CE9BF72E /* DeckView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckView.swift; sourceTree = "<group>"; };
 		6D587189DB0E504028BE4BEF /* AgentDeckApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentDeckApp.swift; sourceTree = "<group>"; };
@@ -93,6 +95,7 @@
 				D78419DAECBE580FFFBAD8E8 /* Preferences.swift */,
 				233D0FE97D1A67B68BBC4B75 /* SessionReducer.swift */,
 				93E63EBFFDCC6D95A143AE1A /* SessionStore.swift */,
+				6326DBB836E09C71A1693683 /* Uninstaller.swift */,
 				9099D707C7F5981568BA38E6 /* WindowJumper.swift */,
 			);
 			path = Core;
@@ -265,6 +268,7 @@
 				91E4840223E781CDD277B66E /* SessionStore.swift in Sources */,
 				2CD61166675E4EFB52ACB8D8 /* SettingsView.swift in Sources */,
 				312BE4EF531F95AE3C0E505E /* Theme.swift in Sources */,
+				02B34ABD6E72D3311770B73F /* Uninstaller.swift in Sources */,
 				F63FFE381386BD5F9E64E015 /* WindowJumper.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -347,7 +351,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -462,7 +466,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
