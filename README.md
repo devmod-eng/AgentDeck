@@ -66,10 +66,20 @@ AgentDeck sits in the corner of your screen and keeps all of them in one place.
 - Xcode 16 or later (to build)
 - [Claude Code](https://docs.claude.com/en/docs/claude-code) installed
 
-### 1. Build the app
+### 1. Get the app
+
+**Download:** grab `AgentDeck-<version>.dmg` from the [latest release](https://github.com/devmod-eng/AgentDeck/releases/latest), open it, and drag **AgentDeck** into **Applications**.
+
+The app isn't notarized by Apple yet, so the first launch is blocked. Right-click AgentDeck in Applications → **Open** → **Open**, or run:
 
 ```sh
-git clone <this-repo-url> AgentDeck
+xattr -dr com.apple.quarantine /Applications/AgentDeck.app
+```
+
+**Or build it yourself:**
+
+```sh
+git clone https://github.com/devmod-eng/AgentDeck.git AgentDeck
 cd AgentDeck
 ./scripts/build.sh
 ```
